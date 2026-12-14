@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# BIAN motion Reel: media/POST_ID/reel.mp4 (0.8 s cover first) and reel_tt.mp4 (TikTok, motion from frame 1).
+# BIAN motion Reel v2 (~15 s): media/POST_ID/reel.mp4 and reel_tt.mp4 (same cut; hook = cover, readable from frame 1).
+# Optional hook "proof" in posts/POST_ID.json drives the hook visual (bars | number | list); see tools/motion/template.html.
 # Usage: bash tools/reel.sh POST_ID      (needs media/POST_ID/1.jpg from tools/build.py)
 # Background music (tracks by lnplusmusic, Pixabay, loudness-normalised to -18 LUFS in music/):
 #   MUSIC=<name> picks one (educational|advertising|acoustic|family|cinematic); NO_MUSIC=1 skips.
@@ -30,15 +31,12 @@ ffmpeg -y -v error -i "$AUDIO" -af "loudnorm=I=-14:TP=-1.5:LRA=11" -ar 44100 -ac
 MIXED=$([ "$AUDIO" = "$WORK/mix.wav" ] && echo "$MUSIC" || echo none)
 AUDIO="$WORK/final.wav"
 VF="scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p"
-COVER="$OUT/1.jpg"
-ffmpeg -y -v error -loop 1 -framerate 30 -t 0.8 -i "$COVER" -f lavfi -t 0.8 -i anullsrc=r=44100:cl=stereo \
-  -framerate 30 -i "$WORK/frames/%06d.jpg" -i "$AUDIO" \
-  -filter_complex "[0:v]$VF[c];[2:v]$VF[v];[3:a]aresample=44100,aformat=channel_layouts=stereo[a];[c][1:a][v][a]concat=n=2:v=1:a=1[ov][oa]" \
-  -map "[ov]" -map "[oa]" -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart \
-  "$OUT/reel.mp4"
+# v2: no static cover prefix. Frame 1 of the Reel IS the cover (hook fully readable from the first frame),
+# so reel.mp4 (YouTube/Facebook/Instagram) and reel_tt.mp4 (TikTok) are the same cut.
 ffmpeg -y -v error -framerate 30 -i "$WORK/frames/%06d.jpg" -i "$AUDIO" -map 0:v -map 1:a -vf "$VF" \
-  -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 128k -shortest -movflags +faststart \
+  -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -c:a aac -b:a 128k -shortest -movflags +faststart \
   "$OUT/reel_tt.mp4"
+cp "$OUT/reel_tt.mp4" "$OUT/reel.mp4"
 rm -rf "$WORK"
 echo "MUSIC=$MIXED"
 echo "REEL_DONE media/$ID/reel.mp4 $(du -h "$OUT/reel.mp4" | cut -f1) | reel_tt.mp4 $(du -h "$OUT/reel_tt.mp4" | cut -f1)"

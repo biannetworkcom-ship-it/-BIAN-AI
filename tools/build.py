@@ -1,5 +1,6 @@
 """BIAN carousel renderer (Pillow + Raqm), ported from Base44 tools/media/build.py.
 Usage: python3 tools/build.py POST_ID   (reads posts/POST_ID.json, writes media/POST_ID/<n>.jpg, 1080x1920)
+Slide 1 (the cover) is rendered from tools/motion/template.html (same frame the Reel opens on); NO_HTML_COVER=1 disables.
 """
 import json, os, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, features
@@ -148,6 +149,27 @@ def render_slide(s, i, n):
         fn(y); y += h
     return img
 
+def html_cover(pid, out):
+    """Slide 1 / cover = the Reel's hook frame (white + red headline, proof visual, gold takeaway).
+    Falls back to the Pillow slide if Chromium/Playwright is unavailable."""
+    import subprocess, tempfile, shutil
+    work = tempfile.mkdtemp(prefix="bian_cover_")
+    try:
+        root = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
+        env = dict(os.environ, NODE_PATH=root)
+        tmp = os.path.join(work, "cover.jpg")
+        r = subprocess.run(["node", os.path.join(TOOLS, "motion", "render.cjs"), os.path.join(REPO, "posts", f"{pid}.json"),
+                            work, "cover", tmp], capture_output=True, text=True, env=env, timeout=180)
+        if r.returncode == 0 and os.path.exists(tmp):
+            Image.open(tmp).convert("RGB").save(out, quality=88, optimize=True, progressive=True)
+            print("cover: html hook frame")
+        else:
+            print("cover: html render failed, kept Pillow slide:", (r.stderr or "")[-300:])
+    except Exception as e:
+        print("cover: html render unavailable, kept Pillow slide:", e)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
 def main():
     for pid in sys.argv[1:]:
         spec = json.load(open(os.path.join(REPO, "posts", f"{pid}.json"), encoding="utf-8"))
@@ -155,6 +177,8 @@ def main():
         n = len(spec["slides"])
         for i, s in enumerate(spec["slides"]):
             render_slide(s, i, n).save(f"{od}/{i+1}.jpg", quality=86, optimize=True, progressive=True)
+        if spec["slides"][0].get("kind") == "hook" and os.environ.get("NO_HTML_COVER") != "1":
+            html_cover(pid, f"{od}/1.jpg")
         print("rendered", pid, n)
 
 if __name__ == "__main__":

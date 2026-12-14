@@ -1,5 +1,6 @@
 // Render BIAN motion Reel frames with headless Chromium (Playwright). Ported from Base44.
 // usage: node render.cjs POST_JSON WORK_DIR frames [FPS]      -> WORK_DIR/frames/000001.jpg ...
+//        node render.cjs POST_JSON WORK_DIR cover OUT.jpg       -> hook still (cover)
 //        node render.cjs POST_JSON WORK_DIR stills t1,t2,...   -> WORK_DIR/still_<t>.jpg
 // Always writes WORK_DIR/timeline.json ({T, cues}).
 let pw; try { pw = require('playwright'); } catch (e) { pw = require('playwright-core'); }
@@ -25,7 +26,11 @@ const HERE = __dirname;
   await page.evaluate(() => window.layoutFix());
   const TL = await page.evaluate(() => window.TL);
   fs.writeFileSync(path.join(work, 'timeline.json'), JSON.stringify(TL));
-  if (mode === 'stills') {
+  if (mode === 'cover') {           // node render.cjs POST WORK cover OUT.jpg  -> hook frame used as cover / slide 1
+    await page.evaluate(t => window.frame(t), await page.evaluate(() => window.COVER_T || 2.5));
+    await page.screenshot({ path: arg4, type: 'jpeg', quality: 90 });
+    console.log('COVER_DONE ' + arg4);
+  } else if (mode === 'stills') {
     for (const t of arg4.split(',').map(Number)) {
       await page.evaluate(t => window.frame(t), t);
       await page.screenshot({ path: path.join(work, `still_${t}.jpg`), type: 'jpeg', quality: 80 });
