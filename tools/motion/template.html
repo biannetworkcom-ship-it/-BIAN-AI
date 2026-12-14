@@ -53,8 +53,8 @@ body{font-family:CairoL,Cairo,sans-serif;color:var(--cream)}
 .ghost{position:absolute;left:110px;width:290px;border:4px dashed rgba(255,107,107,.6);border-bottom:none;border-radius:22px 22px 0 0}
 .blab{position:absolute;bottom:60px;width:330px;text-align:center;font-weight:600;font-size:44px;color:var(--ice)}
 .dlab{position:absolute;left:110px;font-weight:600;font-size:44px;color:var(--cream)}
-.dval{position:absolute;left:96px;font-family:CairoL;font-weight:800;font-size:150px;line-height:1;color:var(--red)}
-.bignum{position:absolute;left:0;right:0;top:120px;text-align:center;font-weight:800;font-size:250px;line-height:1.1}
+.dval{direction:ltr;position:absolute;left:96px;font-family:CairoL;font-weight:800;font-size:150px;line-height:1;color:var(--red)}
+.bignum{direction:ltr;position:absolute;left:0;right:0;top:120px;text-align:center;font-weight:800;font-size:250px;line-height:1.1}
 .biglab{position:absolute;left:60px;right:60px;top:470px;text-align:center;font-weight:800;font-size:66px;line-height:1.35;color:var(--cream)}
 .chk{position:absolute;left:70px;right:70px;display:flex;align-items:center;gap:26px;font-weight:600;font-size:54px;line-height:1.35}
 .chk i{flex:none;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:CairoL;font-weight:800;font-size:42px;color:var(--navy);background:var(--gold)}
@@ -106,7 +106,8 @@ function proofHTML(pf){
   } else if(pf.type==='number'){
     const col=pf.tone==='green'?'var(--green)':pf.tone==='gold'?'var(--gold)':'var(--red)';
     const L=String(pf.value).length, fs=L<=4?250:L<=6?200:150;
-    h+=`<div class="bignum dv" style="color:${col};font-size:${fs}px;top:70px">${nm(pf.value)}</div>`+
+    const mv=String(pf.value).match(/^([−\-+]?)(.*)$/);
+    h+=`<div class="bignum dv" style="color:${col};font-size:${fs}px;top:70px"><span style="display:inline-flex;flex-direction:row;direction:ltr">${mv[1]?`<span>${mv[1]}</span>`:''}<span>${esc(mv[2])}</span></span></div>`+
        `<div class="biglab" style="top:400px">${nm(pf.label||'')}</div>`+
        (pf.note?`<div class="abs center" style="top:590px;font-size:38px;color:var(--muted);font-weight:600">(${esc(pf.note)})</div>`:'');
   } else {
@@ -132,7 +133,7 @@ SL.forEach((s,si)=>{
     const take=(s.body||[])[0]||'';const tw=take.split(' ');
     const takeHTML=tw.length>2?nm(tw.slice(0,-2).join(' '))+' <b>'+nm(tw.slice(-2).join(' '))+'</b>':'<b>'+nm(take)+'</b>';
     node.innerHTML=`<img class="hlogo" src="${LOGO}">`+
-      (s.kicker?`<div class="hpill"><span class="pill">${nm(s.kicker)}</span></div>`:'')+
+      `<div class="hpill"><span class="pill">${nm(s.series||POST.series||'BIAN | مشروعك بالأرقام')}</span></div>`+
       `<div class="hl h1" style="top:260px">${nm(l1)}</div>`+
       `<div class="hl h2">${nm(l2)}</div>`+
       `<div class="pcard">${proofHTML(pf)}</div>`+
@@ -166,14 +167,15 @@ SL.forEach((s,si)=>{
 });
 const T=t0; window.TL={T,cues}; window.COVER_T=2.6;
 
-function fit(el,max,min,w){let s=max;el.style.fontSize=s+'px';while(el.scrollWidth>w&&s>min){s-=4;el.style.fontSize=s+'px';}return s;}
+function fit(el,max,min,w){if(!el.querySelector(':scope>.fx')){el.innerHTML=`<span class="fx" style="display:inline-block;white-space:nowrap">${el.innerHTML}</span>`;}
+  const m=el.querySelector(':scope>.fx');let s=max;el.style.fontSize=s+'px';while(m.getBoundingClientRect().width>w&&s>min){s-=4;el.style.fontSize=s+'px';}return s;}
 window.layoutFix=()=>{scenes.forEach(sc=>{
   if(sc.kind==='hook'){const N=sc.node;
     const h1=N.querySelector('.h1'),h2=N.querySelector('.h2');
-    const s1=fit(h1,210,96,980); const s2=fit(h2,Math.min(170,s1),84,980);
+    const s1=fit(h1,210,64,960); const s2=fit(h2,Math.min(170,Math.max(s1,120)),60,960);
     h2.style.top=(260+s1*1.12+10)+'px';
     const bottom=260+s1*1.12+10+s2*1.12;
-    const card=N.querySelector('.pcard'); const ct=Math.max(800,bottom+80); card.style.top=ct+'px'; card.style.height=(1580-ct)+'px';
+    const card=N.querySelector('.pcard'); const ct=Math.max(640,bottom+90); card.style.top=ct+'px'; card.style.height=(1580-ct)+'px';
     const tk=N.querySelector('.take'); if(tk) fit(tk,76,44,980);
     const pk=N.querySelector('.hpill .pill'); if(pk) fit(pk,40,28,640);
     if(sc.pf.type==='bars'){const CH=1580-ct, top=230, H=CH-150-top, a=toNum(sc.pf.before), b=toNum(sc.pf.after), mx=Math.max(a,b,1);
