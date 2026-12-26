@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!-- BIAN motion Reel template v2 (Dec 2026): short (~15 s), hook fully readable on frame 1, cover-style hook
+<!-- BIAN motion Reel template v2.1 (26 Dec 2026: hook number full-size on frame 1)
+     BIAN motion Reel template v2 (Dec 2026): short (~15 s), hook fully readable on frame 1, cover-style hook
      (white line + red line, visual proof, gold takeaway), fast content reveals, follow-focused ending.
      Placeholders {{FONT_DIR}} {{LOGO}} {{POST}} are filled by render.cjs. Exposes window.frame(t), window.TL, window.COVER_T. -->
 <style>
@@ -226,7 +227,7 @@ window.frame=function(t){
         const sh=eo(p(lt,0.25,0.6)); bb.style.height=lerp(ha,hb,sh)+'px'; bb.textContent='';
         const va=toNum(sc.pf.before),vb=toNum(sc.pf.after); const sfx=String(sc.pf.after).replace(/[\d.,\s−\-]/g,'');bb.textContent=String(Math.round(lerp(va,vb,sh)))+sfx;
         N.querySelector('.ghost').style.opacity=sh;}
-      const dv=N.querySelector('.dv'); if(dv){const qd=back(p(lt,0.7,0.4));dv.style.transform=`scale(${lerp(0.85,1,qd)})`;}
+      const dv=N.querySelector('.dv'); if(dv){/* v2.1: loss/result number at full size from frame 1, then a gentle pulse */const pu=lt>0.8?1+0.03*Math.sin((lt-0.8)*5):1;dv.style.transform=`scale(${pu})`;}
       const tg=N.querySelector('.tg'); if(tg){const qt=back(p(lt,0.1,0.45));tg.style.transform=`rotate(4deg) scale(${lerp(0.7,1,qt)})`;}
       N.querySelectorAll('.ck').forEach((c,i)=>{const qc=eo(p(lt,0.15+i*0.25,0.4));c.style.opacity=lerp(0.6,1,qc);c.style.transform=`translateX(${(1-qc)*-40}px)`;});
       const h2=N.querySelector('.h2'); const pulse=1+0.025*Math.sin(Math.max(0,lt-1)*4)*(lt>1?1:0); h2.style.transform=`scale(${pulse})`;
