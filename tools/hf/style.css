@@ -27,10 +27,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#051a2b}
 .row{min-height:170px;display:flex;align-items:center;gap:36px;padding:26px 40px}
 .row .n{flex:0 0 100px;height:100px;border-radius:50px;background:var(--gold);color:var(--navy);font-weight:800;font-size:58px;display:flex;align-items:center;justify-content:center}
 .row .tx{font-size:52px;font-weight:700;line-height:1.35}
-#a-logo{position:absolute;top:360px;left:50%;width:300px;margin-left:-150px}
-#a-title{position:absolute;top:720px;left:80px;right:80px;text-align:center;font-weight:800;font-size:80px;line-height:1.35}
-#a-body{position:absolute;top:960px;left:100px;right:100px;text-align:center;font-size:46px;font-weight:600;color:var(--ice);line-height:1.5}
-#a-btn{position:absolute;top:1170px;left:150px;right:150px;height:150px;border-radius:80px;font-weight:800;font-size:56px;display:flex;align-items:center;justify-content:center}
+#a-logo{position:absolute;top:250px;left:50%;width:240px;margin-left:-120px}
+#a-title{position:absolute;top:540px;left:80px;right:80px;text-align:center;font-weight:800;font-size:76px;line-height:1.35}
+#a-body{position:absolute;top:780px;left:100px;right:100px;text-align:center;font-size:44px;font-weight:600;color:var(--ice);line-height:1.5}
+#a-btn{position:absolute;top:960px;left:150px;right:150px;height:140px;border-radius:80px;font-weight:800;font-size:54px;display:flex;align-items:center;justify-content:center}
 #a-site{position:absolute;top:1420px;width:100%;text-align:center;font-size:46px;font-weight:600;color:var(--ice);display:block}
 #a-slogan{position:absolute;top:1510px;width:100%;text-align:center;font-size:60px;font-weight:800}
 #a-slogan b{color:var(--sky)}
@@ -38,3 +38,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#051a2b}
 .fl{position:absolute;left:90px;right:90px;height:150px;display:flex;align-items:center;justify-content:space-between;padding:0 44px}
 .fl .k{font-size:50px;font-weight:800;color:var(--gold)} .fl .v{font-size:44px;font-weight:600}
 #prog{position:absolute;top:0;right:0;height:10px;width:1080px;background:var(--gold);transform-origin:right}
+
+#a-fh{position:absolute;top:1170px;width:100%;text-align:center;font-size:62px;font-weight:800}
+#a-chips{position:absolute;top:1280px;left:80px;right:80px;display:flex;justify-content:center;gap:28px}
+.chip{display:flex;align-items:center;gap:16px;padding:18px 34px;border-radius:70px;background:rgba(5,18,32,.58);border:1.5px solid rgba(233,196,106,.45);font-size:48px;font-weight:800}
+#a-handles{position:absolute;top:1460px;width:100%;text-align:center;font-size:36px;font-weight:600;color:var(--ice)}

@@ -2,7 +2,7 @@
 """BIAN HyperFrames Reel builder (approved style, Jan 2027).
 Usage: python3 build_hf.py posts/DATE.json OUTDIR
 Writes OUTDIR/index.html (+assets, sfx.wav). Render with: cd OUTDIR && npx hyperframes render -o out.mp4 -q delivery -w 2
-Structure: hook (number from frame 1) -> one scene per content slide (bullets one by one) -> CTA -> follow-our-channels card -> 3D logo outro.
+Structure: hook (number from frame 1) -> one scene per content slide (bullets one by one) -> CTA with follow chips (like/share/follow) -> 3D logo outro.
 Audio: original synthesized pad + SFX only (no third-party music: library tracks caused a YouTube Content ID block)."""
 import json, sys, os, shutil, html, re
 import numpy as np, soundfile as sf
@@ -42,18 +42,21 @@ for k,c in enumerate(contents):
         tt=t+1.2+i*1.5; js.append(f'tl.fromTo("#c{k}r{i}",{{x:-160,opacity:0}},{{x:0,opacity:1,duration:0.6,ease:E}},{tt:.2f});'); ev['pop'].append(tt)
     js.append(f'tl.to("#C{k}",{{opacity:0,duration:0.3,ease:IN}},{t+dur-0.15:.2f});'); ev['whoosh'].append(t); t+=dur
 btn_green = post.get('cta_type')=='واتساب' or 'واتساب' in cta.get('button','')
-scenes.append(f'''<div id="A" class="scene clip" data-start="{t:.2f}" data-duration="4.8" data-track-index="8"><img id="a-logo" src="logo.png" alt="">
+ICON={'like':'<svg viewBox="0 0 24 24" width="54" height="54"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z" fill="#FF6B6B"/></svg>',
+'share':'<svg viewBox="0 0 24 24" width="54" height="54"><path d="M13 5v4C7 9.5 4 13.5 3 19c2.5-3.5 5.5-5 10-5v4l8-6.5z" fill="#29ABE2"/></svg>',
+'follow':'<svg viewBox="0 0 24 24" width="54" height="54"><circle cx="12" cy="12" r="10" fill="#FFC857"/><path d="M12 7v10M7 12h10" stroke="#07243A" stroke-width="2.6" stroke-linecap="round"/></svg>'}
+chips=''.join(f'<div class="chip" id="ch{i}">{ICON[k]}<span>{v}</span></div>' for i,(k,v) in enumerate([('like','لايك'),('share','شير'),('follow','متابعة')]))
+CD=7.4
+scenes.append(f'''<div id="A" class="scene clip" data-start="{t:.2f}" data-duration="{CD+0.2}" data-track-index="8"><img id="a-logo" src="logo.png" alt="">
 <h2 id="a-title">{T(cta.get('title',''))}</h2><div id="a-body">{T(' '.join(cta.get('body',[])))}</div>
 <div id="a-btn" style="background:{'#25D366;color:#06301a' if btn_green else 'var(--gold);color:var(--navy)'}">{T(cta.get('button','احجز استشارتك'))}</div>
-<div id="a-site" class="num">bianbusiness.com</div><div id="a-slogan">بيان <b>بالعمل</b></div></div>''')
-js.append(f'tl.fromTo("#A",{{opacity:0}},{{opacity:1,duration:0.3}},{t:.2f}).fromTo("#a-logo",{{scale:0.7,opacity:0}},{{scale:1,opacity:1,duration:0.8,ease:"back.out(1.6)"}},{t+0.1:.2f}).fromTo("#a-title",{{y:40,opacity:0}},{{y:0,opacity:1,duration:0.6,ease:E}},{t+0.4:.2f}).fromTo("#a-body",{{opacity:0}},{{opacity:1,duration:0.5}},{t+0.8:.2f}).fromTo("#a-btn",{{scale:0.8,opacity:0}},{{scale:1,opacity:1,duration:0.6,ease:"back.out(1.8)"}},{t+1.2:.2f}).fromTo(["#a-site","#a-slogan"],{{opacity:0}},{{opacity:1,duration:0.5,stagger:0.15}},{t+1.6:.2f}).to("#a-btn",{{scale:1.04,duration:0.5,yoyo:true,repeat:3,ease:"sine.inOut"}},{t+2.2:.2f}).to("#A",{{opacity:0,duration:0.3,ease:IN}},{t+4.5:.2f});')
-ev['whoosh'].append(t); ev['chord'].append((t+0.5,2.5,392.0,0.13)); t+=4.6
-follow=[("فيسبوك","facebook.com/bianbusiness",1),("تيك توك","@biansolutions",1),("إنستغرام","@bian_business_ltd",1),("يوتيوب","@BIAN-Business-Intelligence",1),("لينكدإن","صفحة BIAN للشركات",0),("قناة واتساب","ابحث عن: بيان BIAN",0)]
-fl=''.join(f'<div class="fl glass" id="f{i}" style="top:{470+i*175}px"><div class="k">{a}</div><div class="v{" num" if n else ""}">{b}</div></div>' for i,(a,b,n) in enumerate(follow))
-scenes.append(f'<div id="FO" class="scene clip" data-start="{t:.2f}" data-duration="6.8" data-track-index="9"><img class="logo" src="logo.png" alt=""><h2 id="fo-h">تابعونا على قنواتنا</h2>{fl}</div>')
-js.append(f'tl.fromTo("#FO",{{opacity:0}},{{opacity:1,duration:0.3}},{t:.2f}).fromTo("#fo-h",{{y:40,opacity:0}},{{y:0,opacity:1,duration:0.6,ease:E}},{t+0.1:.2f});')
-for i in range(6): js.append(f'tl.fromTo("#f{i}",{{x:-160,opacity:0}},{{x:0,opacity:1,duration:0.6,ease:E}},{t+0.7+i*0.5:.2f});'); ev['pop'].append(t+0.7+i*0.5)
-js.append(f'tl.to("#FO",{{opacity:0,duration:0.3,ease:IN}},{t+6.5:.2f});'); ev['whoosh'].append(t); t+=6.6
+<div id="a-fh">تابعونا</div><div id="a-chips">{chips}</div>
+<div id="a-handles"><span class="num">@biansolutions · @bian_business_ltd · bianbusiness.com</span></div></div>''')
+js.append(f'tl.fromTo("#A",{{opacity:0}},{{opacity:1,duration:0.3}},{t:.2f}).fromTo("#a-logo",{{scale:0.7,opacity:0}},{{scale:1,opacity:1,duration:0.8,ease:"back.out(1.6)"}},{t+0.1:.2f}).fromTo("#a-title",{{y:40,opacity:0}},{{y:0,opacity:1,duration:0.6,ease:E}},{t+0.4:.2f}).fromTo("#a-body",{{opacity:0}},{{opacity:1,duration:0.5}},{t+0.8:.2f}).fromTo("#a-btn",{{scale:0.8,opacity:0}},{{scale:1,opacity:1,duration:0.6,ease:"back.out(1.8)"}},{t+1.2:.2f}).fromTo("#a-fh",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.5,ease:E}},{t+2.4:.2f})')
+for i in range(3):
+    js[-1]+=f'.fromTo("#ch{i}",{{scale:0.5,opacity:0}},{{scale:1,opacity:1,duration:0.5,ease:"back.out(2)"}},{t+2.9+i*0.45:.2f})'; ev['pop'].append(t+2.9+i*0.45)
+js[-1]+=f'.fromTo("#a-handles",{{opacity:0}},{{opacity:1,duration:0.5}},{t+4.4:.2f}).to("#a-btn",{{scale:1.04,duration:0.5,yoyo:true,repeat:3,ease:"sine.inOut"}},{t+4.6:.2f}).to("#A",{{opacity:0,duration:0.3,ease:IN}},{t+CD-0.1:.2f});'
+ev['whoosh'].append(t); ev['chord'].append((t+0.5,2.5,392.0,0.13)); t+=CD
 MASK='mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 58% 64% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 58% 64% at 50% 50%,#000 50%,transparent 100%)'
 scenes.append(f'<video id="intro" class="clip" src="intro.mp4" muted data-start="{t:.2f}" data-duration="5.0" data-track-index="10" style="position:absolute;top:510px;left:0;width:1080px;height:900px;{MASK}"></video>')
 scenes.append(f'<img id="outro" class="clip" src="outro.jpg" alt="" data-start="{t+4.95:.2f}" data-duration="2.15" data-track-index="11" style="position:absolute;top:510px;left:0;width:1080px;height:900px;{MASK}">')
