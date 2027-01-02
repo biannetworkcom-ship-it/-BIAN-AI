@@ -1,7 +1,86 @@
-{"note": "Episode Shorts queue for YouTube (Mon/Wed/Sat 18:30). Take the first item with scheduled=false, schedule it, then set scheduled=true.",
+{
+ "note": "Episode Shorts queue for YouTube (Mon/Wed/Sat 18:30). Take the first item with scheduled=false, schedule it, then set scheduled=true.",
  "items": [
-  {"file": "media/shorts/BIAN_EP03_clip_B_short.mp4", "cover": "media/ep03/BIAN_EP03_clip_B_cover.jpg", "title": "كم دقيقة يحتاج الذكاء الاصطناعي لتحديد مواقع المشروع؟ | بيان #Shorts", "summary": "إديته أوامر بصوتي بس… وحدد لي المواقع على الخريطة حول سد قرقر.", "pain": "ر1", "pillar": "أدوات العمل", "scheduled": false},
-  {"file": "media/shorts/BIAN_EP03_clip_C_short.mp4", "cover": "media/ep03/BIAN_EP03_clip_C_cover.jpg", "title": "كم ساعة تاخد منك مذكرة المشروع؟ | بيان #Shorts", "summary": "مذكرة مشروع كاملة كتبها الذكاء الاصطناعي في دقائق.", "pain": "ر1", "pillar": "أدوات العمل", "scheduled": false},
-  {"file": "media/shorts/BIAN_EP03_clip_D_short.mp4", "cover": "media/ep03/BIAN_EP03_clip_D_cover.jpg", "title": "طلبت منه يشكر صنّاع الفرق… فرسم قلب! | بيان #Shorts", "summary": "لحظة الشكر في تجربتي مع سكاي دايف.", "pain": "ر1", "pillar": "أدوات العمل", "scheduled": false},
-  {"file": "media/shorts/BIAN_EP03_clip_E_short.mp4", "cover": "media/ep03/BIAN_EP03_clip_E_cover.jpg", "title": "رسالتي للشباب السوداني: الفرصة قدامكم | بيان #Shorts", "summary": "التكنولوجيا فتحت فرص ما كانت متاحة قبل.", "pain": "ر7", "pillar": "أدوات العمل", "scheduled": false}
- ]}
+  {
+   "file": "media/shorts/BIAN_EP03_clip_B_short.mp4",
+   "cover": "media/ep03/BIAN_EP03_clip_B_cover.jpg",
+   "title": "كم دقيقة يحتاج الذكاء الاصطناعي لتحديد مواقع المشروع؟ | بيان #Shorts",
+   "summary": "إديته أوامر بصوتي بس… وحدد لي المواقع على الخريطة حول سد قرقر.",
+   "pain": "ر1",
+   "pillar": "أدوات العمل",
+   "scheduled": false
+  },
+  {
+   "file": "media/shorts/BIAN_EP03_clip_C_short.mp4",
+   "cover": "media/ep03/BIAN_EP03_clip_C_cover.jpg",
+   "title": "كم ساعة تاخد منك مذكرة المشروع؟ | بيان #Shorts",
+   "summary": "مذكرة مشروع كاملة كتبها الذكاء الاصطناعي في دقائق.",
+   "pain": "ر1",
+   "pillar": "أدوات العمل",
+   "scheduled": false
+  },
+  {
+   "file": "media/shorts/BIAN_EP03_clip_D_short.mp4",
+   "cover": "media/ep03/BIAN_EP03_clip_D_cover.jpg",
+   "title": "طلبت منه يشكر صنّاع الفرق… فرسم قلب! | بيان #Shorts",
+   "summary": "لحظة الشكر في تجربتي مع سكاي دايف.",
+   "pain": "ر1",
+   "pillar": "أدوات العمل",
+   "scheduled": false
+  },
+  {
+   "file": "media/shorts/BIAN_EP03_clip_E_short.mp4",
+   "cover": "media/ep03/BIAN_EP03_clip_E_cover.jpg",
+   "title": "رسالتي للشباب السوداني: الفرصة قدامكم | بيان #Shorts",
+   "summary": "التكنولوجيا فتحت فرص ما كانت متاحة قبل.",
+   "pain": "ر7",
+   "pillar": "أدوات العمل",
+   "scheduled": false
+  },
+  {
+   "file": "media/shorts/BIAN_GOV_clip_A_short.mp4",
+   "cover": "media/ep_gov/BIAN_GOV_clip_A_cover.jpg",
+   "title": "كيف يحترم موظفوك نظاماً تخالفه أنت؟ | بيان #Shorts",
+   "summary": "المدير الذي يضع النظام ثم يخالفه يهدم احترامه عند موظفيه.",
+   "pain": "ر7",
+   "pillar": "مشروعك بالأرقام",
+   "scheduled": false
+  },
+  {
+   "file": "media/shorts/BIAN_GOV_clip_B_short.mp4",
+   "cover": "media/ep_gov/BIAN_GOV_clip_B_cover.jpg",
+   "title": "كم خطوة يحتاجها صرف مصروف صحيح؟ | بيان #Shorts",
+   "summary": "خمس خطوات بسيطة تحمي أموال شركتك من الصرف غير المبرر.",
+   "pain": "ر4",
+   "pillar": "مشروعك بالأرقام",
+   "scheduled": false
+  },
+  {
+   "file": "media/shorts/BIAN_GOV_clip_C_short.mp4",
+   "cover": "media/ep_gov/BIAN_GOV_clip_C_cover.jpg",
+   "title": "شخص واحد يطلب ويعتمد ويدفع؟ هنا الخطر | بيان #Shorts",
+   "summary": "لا تجعل شخصاً واحداً يتحكم في عملية الشراء من أولها إلى آخرها.",
+   "pain": "ر4",
+   "pillar": "مشروعك بالأرقام",
+   "scheduled": false
+  },
+  {
+   "file": "media/shorts/BIAN_GOV_clip_D_short.mp4",
+   "cover": "media/ep_gov/BIAN_GOV_clip_D_cover.jpg",
+   "title": "لا تؤتمت الفوضى | بيان #Shorts",
+   "summary": "الأتمتة تسرّع الإجراء الخاطئ ولا تصلحه؛ ابدأ بتصميم الإجراء.",
+   "pain": "ر1",
+   "pillar": "مشروعك بالأرقام",
+   "scheduled": false
+  },
+  {
+   "file": "media/shorts/BIAN_GOV_clip_E_short.mp4",
+   "cover": "media/ep_gov/BIAN_GOV_clip_E_cover.jpg",
+   "title": "ماذا يحدث لشركتك إذا غاب صاحبها أسبوعاً؟ | بيان #Shorts",
+   "summary": "إذا كان كل قرار وكل موافقة عند المالك، فغيابه يعطّل العمليات.",
+   "pain": "ر7",
+   "pillar": "مشروعك بالأرقام",
+   "scheduled": false
+  }
+ ]
+}
